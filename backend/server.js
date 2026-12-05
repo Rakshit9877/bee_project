@@ -1,6 +1,7 @@
 require('dotenv').config({ path: require('node:path').resolve(__dirname, '../.env') });
 require('dotenv').config(); // Fallback to local .env
 
+const fs = require('node:fs');
 const path = require('node:path');
 const express = require('express');
 const cors = require('cors');
@@ -47,8 +48,10 @@ app.use('/api/analytics', analyticsRoutes);
 // Static Uploads Serving
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Serve Frontend Static Assets
-const frontendPath = path.resolve(__dirname, '../frontend');
+const distPath = path.resolve(__dirname, '../frontend/dist');
+const frontendPath = fs.existsSync(distPath)
+  ? distPath
+  : path.resolve(__dirname, '../frontend');
 app.use(express.static(frontendPath));
 
 // API 404 & Centralized Error Handler

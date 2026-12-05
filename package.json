@@ -1,12 +1,15 @@
 {
   "name": "medqueue",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "MedQueue - Full-Stack Hospital Priority Triage System with MVC Architecture & MongoDB Atlas",
+  "description": "MedQueue - MERN Stack Hospital Priority Triage System",
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",
     "dev": "nodemon backend/server.js",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "build": "npm install --prefix frontend && npm run build --prefix frontend",
+    "postinstall": "npm install --prefix frontend && npm run build --prefix frontend",
     "test": "node --test backend/tests/api.test.js"
   },
   "engines": {
