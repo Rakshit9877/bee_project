@@ -1,6 +1,8 @@
 # MedQueue — Smart Hospital Priority Triage System
-### Full-Stack Continuous Assessment-2 (MVC Architecture, MongoDB Atlas, JWT Auth & Multer)
+### Full-Stack MERN Application (React, Tailwind CSS, Express, MongoDB Atlas)
 
+[![React](https://img.shields.io/badge/React-18-61DAFB.svg)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-38BDF8.svg)](https://tailwindcss.com/)
 [![Node.js Version](https://img.shields.io/badge/Node.js-v20%2B-green.svg)](https://nodejs.org/)
 [![Express.js](https://img.shields.io/badge/Express.js-v5.1-black.svg)](https://expressjs.com/)
 [![MongoDB Atlas](https://img.shields.io/badge/MongoDB%20Atlas-Cloud%20Database-47A248.svg)](https://www.mongodb.com/atlas)
@@ -14,7 +16,7 @@
 
 ## 📋 Table of Contents
 1. [Project Overview & Clinical Motivation](#-project-overview--clinical-motivation)
-2. [Phase 2 Key Advancements](#-phase-2-key-advancements)
+2. [Key Advancements (Backend MVC & React MERN)](#-key-advancements-backend-mvc--react-mern)
 3. [Architecture Overview (MVC Pattern)](#-architecture-overview-mvc-pattern)
 4. [Live Verification & Demonstration Screenshots](#-live-verification--demonstration-screenshots)
    - [Postman Live API Testing](#1-postman-live-api-testing-post-apiqueue)
@@ -43,17 +45,25 @@ In standard emergency departments, patient intake traditionally follows a **Firs
 
 ---
 
-## 🚀 Phase 2 Key Advancements
+## 🚀 Key Advancements (Backend MVC & React MERN)
 
-Transitioning from the Phase 1 client-side prototype, Phase 2 implements a production-grade full-stack backend:
+MedQueue evolved across evaluations into a complete **MERN Stack** application:
 
+### Backend & Database (MVC Phase)
 * **MVC Architecture**: Strict decoupling of Mongoose Models, Express Controllers, RESTful Routers, and View clients.
 * **MongoDB Atlas Cloud Database**: Persistent cloud storage with schema validation, compound priority indexes, and relational `.populate()`.
 * **Stateless JWT Authentication**: 12-hour signed JSON Web Tokens for secure session management with Role-Based Access Control (RBAC).
 * **Cryptographic Security**: Passwords and two-factor staff access keys salted and hashed with `bcryptjs` (10 rounds).
 * **Multer Medical Document Uploads**: Secure multipart/form-data upload handling with MIME-type filtering and 5MB limits.
 * **MongoDB Aggregation Analytics**: Multi-stage aggregation pipelines (`$match`, `$group`, `$unwind`) powering real-time staff statistics.
-* **Production Cloud Deployment**: Live backend hosted on Render, serving both API endpoints and the responsive frontend.
+
+### Frontend (React + Tailwind CSS Phase)
+* **React 18 + Vite SPA**: Modular component architecture replacing static HTML pages with reusable UI components (`Layout`, `Navbar`, `Footer`, `StatCard`, `ScoreBadge`).
+* **React Router v6**: Nested routes inside `<Layout />` (`<Outlet />`), role-based `<ProtectedRoute />` guards, and dynamic route parameters (`/lookup/:ticket` via `useParams()`).
+* **Context API & Global State**: `AuthContext` (`useContext`) managing authentication state, JWT storage in `sessionStorage`, and dark mode persistence.
+* **Axios Client & Interceptors**: Centralized API layer automatically attaching Bearer tokens and handling loading/error states cleanly.
+* **Tailwind CSS Responsive UI**: Responsive utility-first layouts across mobile and desktop with dark mode and print ticket styles.
+* **Production Cloud Deployment**: Live Express server on Render serving both `/api` endpoints and the built React `frontend/dist` bundle.
 
 ---
 
@@ -91,26 +101,46 @@ medqueue/
 │   │   └── api.test.js            # Automated end-to-end integration test suite
 │   ├── package.json               # Backend package definition
 │   └── server.js                  # Express application bootstrap & static file server
-├── frontend/                      # Client-Side Single Page Application (Views)
-│   ├── index.html                 # Public landing page & feature showcase
-│   ├── signup.html                # Patient & Staff registration portal
-│   ├── login.html                 # Dual-tab authentication portal (with staff access code)
-│   ├── checkin.html               # Clinical triage check-in with Multer document upload
-│   ├── status.html                # Real-time position tracker & thermal ticket printing
-│   ├── dashboard.html             # Hospital staff control board with live analytics cards
-│   ├── lookup.html                # Public kiosk ticket status lookup
-│   ├── profile.html               # User profile, history & theme toggling
-│   ├── css/
-│   │   └── style.css              # Custom CSS design system (Light/Dark themes)
-│   ├── js/
-│   │   ├── auth.js                # Client API layer & JWT token management
-│   │   ├── page-checkin.js        # Clinical check-in form controller with file uploads
-│   │   ├── page-dashboard.js      # Staff queue table renderer & aggregation cards
-│   │   ├── page-status.js         # Real-time status polling & print dialog
-│   │   ├── page-lookup.js         # Public kiosk ticket status controller
-│   │   └── ui.js                  # Toast notifications, relative time, header/footer
-│   └── assets/
-│       └── logo.jpg               # Application branding
+├── frontend/                      # React + Vite + Tailwind CSS Client (SPA)
+│   ├── public/
+│   │   └── logo.jpg               # Application branding
+│   ├── src/
+│   │   ├── api/
+│   │   │   └── axios.js           # Axios instance with JWT request/response interceptors
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx    # Global Auth & Theme Context Provider (useContext)
+│   │   ├── components/
+│   │   │   ├── Layout.jsx         # Shared layout wrapper using React Router Outlet
+│   │   │   ├── Navbar.jsx         # Responsive navigation bar
+│   │   │   ├── Footer.jsx         # Shared footer component
+│   │   │   ├── ProtectedRoute.jsx # Role-based route guard component
+│   │   │   ├── StatCard.jsx       # Reusable props-driven stat card
+│   │   │   └── ScoreBadge.jsx     # Triage priority badge component
+│   │   ├── pages/
+│   │   │   ├── Home.jsx           # Public landing page
+│   │   │   ├── Login.jsx          # Authentication page with validation
+│   │   │   ├── Signup.jsx         # Registration page with role toggle & modal
+│   │   │   ├── Checkin.jsx        # Symptom check-in & Multer attachment upload
+│   │   │   ├── Status.jsx         # Live polling position tracker & ticket printing
+│   │   │   ├── Dashboard.jsx      # Staff queue dashboard & analytics metrics
+│   │   │   ├── Lookup.jsx         # Public ticket lookup with URL route parameter (:ticket)
+│   │   │   └── Profile.jsx        # User profile, history & dark mode toggle
+│   │   ├── utils/
+│   │   │   └── triage.js          # Symptom labels, formatting & score breakdown
+│   │   ├── App.jsx                # BrowserRouter, nested routes & route guards
+│   │   ├── main.jsx               # React entry point
+│   │   └── index.css              # Tailwind CSS entry & print styles
+│   ├── index.html                 # Vite HTML entry
+│   ├── package.json               # React/Vite dependencies
+│   ├── tailwind.config.js         # Tailwind configuration
+│   └── vite.config.js             # Vite dev proxy configuration (/api -> :5001)
+├── frontend-legacy/               # Preserved Vanilla HTML/CSS/JS Frontend (served at /legacy)
+│   ├── index.html                 # Original landing page
+│   ├── login.html / signup.html   # Original auth pages
+│   ├── checkin.html / status.html # Original patient flow
+│   ├── dashboard.html / lookup.html / profile.html
+│   ├── css/style.css              # Original custom CSS stylesheet
+│   └── js/                        # Original modular vanilla JavaScript files
 ├── postman/
 │   └── MedQueue_API_Collection.json # Complete 13-request Postman test suite
 ├── screenshots/                   # Verification screenshots
@@ -204,6 +234,10 @@ Direct cloud database view of the `queueentries` collection in our **MongoDB Atl
 
 | Concept / Technology | Implementation in MedQueue |
 |---|---|
+| **React 18 & Vite** | Single Page Application with functional components, controlled forms, props (`StatCard`, `ScoreBadge`), and `useEffect` live polling. |
+| **React Router v6** | Nested routes (`Layout` + `Outlet`), role-based `ProtectedRoute` guards, and URL route parameters (`/lookup/:ticket`). |
+| **Context API & Axios** | Global `AuthContext` (`useContext`) paired with Axios interceptors for Bearer JWT injection and loading/error states. |
+| **Tailwind CSS** | Responsive utility-first styling with class-based dark mode and print media rules. |
 | **MongoDB Atlas & Mongoose** | Cloud NoSQL database with schema casting, validation, compound indexes, and `.populate()` for relational joins between `QueueEntry` and `User`. |
 | **MVC Architecture** | Strict architectural separation between Models, Controllers, Routes, and Views. |
 | **JWT Authentication** | Stateless 12-hour signed tokens (`jsonwebtoken`), passed via `Authorization: Bearer <token>` and verified by `authMiddleware.js`. |
@@ -307,22 +341,24 @@ STAFF_INVITE_CODE=MEDSTAFF2026
 MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.v9vygfw.mongodb.net/medqueue?retryWrites=true&w=majority
 ```
 
-### 3. Install Dependencies
+### 3. Install Dependencies & Build Frontend
 ```bash
 npm install
 ```
+*(This installs root backend dependencies and automatically installs and builds the React frontend in `frontend/dist`.)*
 
 ### 4. Run Server
-* **Production mode:**
+* **Production mode (serves built React app + Express API on port 5001):**
   ```bash
   npm start
   ```
-* **Development mode (with auto-reload via Nodemon):**
+* **Development mode (Backend + Vite React hot reload):**
   ```bash
   npm run dev
+  npm run dev:frontend
   ```
 
-Open your browser at **`http://localhost:5001`**.
+Open your browser at **`http://localhost:5001`** (production build) or **`http://localhost:5173`** (Vite dev server).
 
 ---
 
@@ -386,18 +422,26 @@ A complete test collection is located in `postman/MedQueue_API_Collection.json`.
    * `JWT_SECRET` = `(32+ character secret)`
    * `STAFF_INVITE_CODE` = `MEDSTAFF2026`
    * `NODE_ENV` = `production`
-4. Deploy! Express automatically serves the static client files from `/frontend` and exposes the REST API under `/api`.
+4. Deploy! `postinstall` automatically builds `frontend/dist`, and Express serves the React SPA alongside `/api` routes.
 
 ---
 
 ## 👥 Team Contributions
 
-The repository features **15 git commits** evenly distributed across all 3 team members (5 commits each) spanning October 19–25, 2026:
+### Phase 3: React + Tailwind CSS Conversion (Nov 30 – Dec 6, 2026 — 12 commits, 4 per member)
 
-| Contributor | GitHub Handle | Key Responsibilities & Commits |
+| Contributor | GitHub Handle | React / MERN Commits |
+| :--- | :--- | :--- |
+| **Rakshit Jindal** | `Rakshit9877` | **1.** Axios client, JWT interceptors & triage helpers (`a8dbf5b`)<br>**2.** `AuthContext` global state & `ProtectedRoute` guard (`2af3162`)<br>**3.** Check-in `FormData` submission & staff queue actions (`b6b8a84`)<br>**4.** React Router nested routes & Express `dist` serving (`7b94789`) |
+| **Akshit Sharma** | `Akshitsh005` | **1.** Vite React project setup & API dev proxy (`71b3937`)<br>**2.** Responsive `Navbar`, `Footer` & `Layout` components (`96130ea`)<br>**3.** `Login` & `Signup` validation and access code modal (`5c668c6`)<br>**4.** `Profile` page with visit history & dark mode toggle (`bba993e`) |
+| **Nilaksh Garg** | `nilakshgarg05-alt` | **1.** Tailwind CSS configuration & print styles (`a248bf8`)<br>**2.** `StatCard`, `ScoreBadge` & `Home` landing page (`1857f7d`)<br>**3.** Live `Status` polling & route-param `Lookup` page (`96cfd46`)<br>**4.** Netlify SPA redirects, `.gitignore` & MERN README (`Dec 6`) |
+
+### Phase 2: Backend MVC & MongoDB Atlas (Oct 19 – Oct 25, 2026 — 15 commits, 5 per member)
+
+| Contributor | GitHub Handle | Backend / MVC Commits |
 | :--- | :--- | :--- |
 | **Rakshit Jindal** | `Rakshit9877` | **1.** Backend infrastructure & scripts (`fe855a4`)<br>**2.** QueueEntry Mongoose schema & compound indexes (`ab59c80`)<br>**3.** Auth controllers & user routes (`8f29dfb`)<br>**4.** MongoDB aggregation pipeline analytics (`91d4b41`)<br>**5.** Postman API test collection (`50e9ab4`) |
 | **Akshit Sharma** | `Akshitsh005` | **1.** Frontend directory modularization (`89e3594`)<br>**2.** User schema & bcrypt password hashing (`8162100`)<br>**3.** JWT verification middleware & role guards (`df2063d`)<br>**4.** Queue CRUD, override & call-next controllers (`7ae82d5`)<br>**5.** Automated API integration test suite (`3e3006d`) |
-| **Nilaksh Garg** | `nilakshgarg05-alt` | **1.** MongoDB Atlas connection & Mongoose ODM (`a8ea804`)<br>**2.** Clinical triage algorithm backend engine (`f35a699`)<br>**3.** Multer prescription file upload integration (`af96367`)<br>**4.** Express server assembly & error middleware (`46f528d`)<br>**5.** Comprehensive documentation & presentation guides (`76123c6`) |
+| **Nilaksh Garg** | `nilakshgarg05-alt` | **1.** MongoDB Atlas connection & Mongoose ODM (`a8ea804`)<br>**2.** Clinical triage algorithm backend engine (`f35a699`)<br>**3.** Multer prescription file upload integration (`af96367`)<br>**4.** Express server assembly & error middleware (`46f528d`)<br>**5.** Comprehensive documentation & presentation guides (`a318575`) |
 
 

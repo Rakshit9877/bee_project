@@ -48,6 +48,8 @@ app.use('/api/analytics', analyticsRoutes);
 // Static Uploads Serving
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
+app.use('/legacy', express.static(path.resolve(__dirname, '../frontend-legacy')));
+
 const distPath = path.resolve(__dirname, '../frontend/dist');
 const frontendPath = fs.existsSync(distPath)
   ? distPath
