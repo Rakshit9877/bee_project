@@ -48,12 +48,13 @@ app.use('/api/analytics', analyticsRoutes);
 // Static Uploads Serving
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-app.use('/legacy', express.static(path.resolve(__dirname, '../frontend-legacy')));
+app.use('/ce1', express.static(path.resolve(__dirname, '../CE1')));
+app.use('/legacy', express.static(path.resolve(__dirname, '../CE1')));
 
-const distPath = path.resolve(__dirname, '../frontend/dist');
+const distPath = path.resolve(__dirname, '../FE/dist');
 const frontendPath = fs.existsSync(distPath)
   ? distPath
-  : path.resolve(__dirname, '../frontend');
+  : path.resolve(__dirname, '../FE');
 app.use(express.static(frontendPath));
 
 // API 404 & Centralized Error Handler

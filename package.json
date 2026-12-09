@@ -3,14 +3,14 @@
   "version": "3.0.0",
   "private": true,
   "description": "MedQueue - MERN Stack Hospital Priority Triage System",
-  "main": "backend/server.js",
+  "main": "CE2/server.js",
   "scripts": {
-    "start": "node backend/server.js",
-    "dev": "nodemon backend/server.js",
-    "dev:frontend": "npm run dev --prefix frontend",
-    "build": "npm install --prefix frontend && npm run build --prefix frontend",
-    "postinstall": "npm install --prefix frontend && npm run build --prefix frontend",
-    "test": "node --test backend/tests/api.test.js"
+    "start": "node CE2/server.js",
+    "dev": "nodemon CE2/server.js",
+    "dev:frontend": "npm run dev --prefix FE",
+    "build": "npm install --prefix FE && npm run build --prefix FE",
+    "postinstall": "npm install --prefix FE && npm run build --prefix FE",
+    "test": "node --test CE2/tests/api.test.js"
   },
   "engines": {
     "node": ">=20.0.0"

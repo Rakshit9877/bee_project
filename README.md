@@ -73,7 +73,15 @@ MedQueue is structured strictly under the **Model-View-Controller** pattern:
 
 ```
 medqueue/
-├── backend/                       # Server-Side MVC Application
+├── CE1/                           # Phase 1 Vanilla HTML/CSS/JS Frontend + API Integration (served at /ce1)
+│   ├── index.html                 # Original landing page
+│   ├── login.html / signup.html   # Original auth pages
+│   ├── checkin.html / status.html # Original patient flow
+│   ├── dashboard.html / lookup.html / profile.html
+│   ├── css/style.css              # Original custom CSS stylesheet
+│   ├── js/                        # Modular vanilla JavaScript files calling REST APIs
+│   └── assets/logo.jpg            # Application branding
+├── CE2/                           # Phase 2 Backend MVC Application
 │   ├── config/
 │   │   └── db.js                  # Mongoose connection to MongoDB Atlas
 │   ├── controllers/
@@ -90,7 +98,7 @@ medqueue/
 │   │   ├── queueRoutes.js         # /api/queue routes
 │   │   └── analyticsRoutes.js     # /api/analytics routes
 │   ├── middleware/
-│   │   ├── authMiddleware.js      # JWT verification & role-based guards (authorizeRoles)
+│   │   ├── authMiddleware.js      # JWT verification & role-based guards
 │   │   ├── uploadMiddleware.js    # Multer multipart handler for medical records
 │   │   ├── rateLimiter.js         # Express rate limiters for brute-force protection
 │   │   └── errorMiddleware.js     # Centralized 404 & Mongoose CastError/Validation handlers
@@ -101,7 +109,7 @@ medqueue/
 │   │   └── api.test.js            # Automated end-to-end integration test suite
 │   ├── package.json               # Backend package definition
 │   └── server.js                  # Express application bootstrap & static file server
-├── frontend/                      # React + Vite + Tailwind CSS Client (SPA)
+├── FE/                            # React + Vite + Tailwind CSS Client (SPA, served at /)
 │   ├── public/
 │   │   └── logo.jpg               # Application branding
 │   ├── src/
@@ -129,18 +137,11 @@ medqueue/
 │   │   │   └── triage.js          # Symptom labels, formatting & score breakdown
 │   │   ├── App.jsx                # BrowserRouter, nested routes & route guards
 │   │   ├── main.jsx               # React entry point
-│   │   └── index.css              # Tailwind CSS entry & print styles
+│   │   └── index.css              # Design system CSS & Tailwind directives
 │   ├── index.html                 # Vite HTML entry
 │   ├── package.json               # React/Vite dependencies
 │   ├── tailwind.config.js         # Tailwind configuration
 │   └── vite.config.js             # Vite dev proxy configuration (/api -> :5001)
-├── frontend-legacy/               # Preserved Vanilla HTML/CSS/JS Frontend (served at /legacy)
-│   ├── index.html                 # Original landing page
-│   ├── login.html / signup.html   # Original auth pages
-│   ├── checkin.html / status.html # Original patient flow
-│   ├── dashboard.html / lookup.html / profile.html
-│   ├── css/style.css              # Original custom CSS stylesheet
-│   └── js/                        # Original modular vanilla JavaScript files
 ├── postman/
 │   └── MedQueue_API_Collection.json # Complete 13-request Postman test suite
 ├── screenshots/                   # Verification screenshots
@@ -345,7 +346,7 @@ MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.v9vygfw.mongodb.net/med
 ```bash
 npm install
 ```
-*(This installs root backend dependencies and automatically installs and builds the React frontend in `frontend/dist`.)*
+*(This installs root backend dependencies and automatically installs and builds the React frontend in `FE/dist`.)*
 
 ### 4. Run Server
 * **Production mode (serves built React app + Express API on port 5001):**
@@ -422,7 +423,7 @@ A complete test collection is located in `postman/MedQueue_API_Collection.json`.
    * `JWT_SECRET` = `(32+ character secret)`
    * `STAFF_INVITE_CODE` = `MEDSTAFF2026`
    * `NODE_ENV` = `production`
-4. Deploy! `postinstall` automatically builds `frontend/dist`, and Express serves the React SPA alongside `/api` routes.
+4. Deploy! `postinstall` automatically builds `FE/dist`, and Express serves the React SPA at `/` (with `CE1` accessible at `/ce1`).
 
 ---
 
