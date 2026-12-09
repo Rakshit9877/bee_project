@@ -8,8 +8,8 @@
     "start": "node CE2/server.js",
     "dev": "nodemon CE2/server.js",
     "dev:frontend": "npm run dev --prefix FE",
-    "build": "npm install --prefix FE && npm run build --prefix FE",
-    "postinstall": "npm install --prefix FE && npm run build --prefix FE",
+    "build": "npm install --include=dev --prefix FE && npm run build --prefix FE",
+    "postinstall": "npm install --include=dev --prefix FE && npm run build --prefix FE",
     "test": "node --test CE2/tests/api.test.js"
   },
   "engines": {
