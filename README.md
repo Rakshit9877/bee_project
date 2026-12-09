@@ -7,10 +7,11 @@
 [![Express.js](https://img.shields.io/badge/Express.js-v5.1-black.svg)](https://expressjs.com/)
 [![MongoDB Atlas](https://img.shields.io/badge/MongoDB%20Atlas-Cloud%20Database-47A248.svg)](https://www.mongodb.com/atlas)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Deployment](https://img.shields.io/badge/Render-Live%20Backend-46E3B7.svg)](https://medqueue-backend-9j6q.onrender.com)
+[![Deployment](https://img.shields.io/badge/Render-Live%20Full--Stack-46E3B7.svg)](https://medqueue-backend-9j6q.onrender.com)
 
-> **Live Deployed Application:** [https://medqueue-backend-9j6q.onrender.com](https://medqueue-backend-9j6q.onrender.com)  
-> **API Health Check:** [https://medqueue-backend-9j6q.onrender.com/api/health](https://medqueue-backend-9j6q.onrender.com/api/health)
+> **Live Frontend (React SPA):** [https://medqueue-backend-9j6q.onrender.com](https://medqueue-backend-9j6q.onrender.com)  
+> **Live Backend API:** [https://medqueue-backend-9j6q.onrender.com/api/health](https://medqueue-backend-9j6q.onrender.com/api/health)  
+> **Live CE1 Legacy App:** [https://medqueue-backend-9j6q.onrender.com/ce1](https://medqueue-backend-9j6q.onrender.com/ce1)
 
 ---
 
